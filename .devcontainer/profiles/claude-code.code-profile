@@ -1,0 +1,5 @@
+{
+	"name": "Claude Code",
+	"settings": "{\"editor.formatOnSave\":true,\"editor.defaultFormatter\":\"esbenp.prettier-vscode\",\"workbench.colorTheme\":\"Default Dark Modern\"}",
+	"extensions": "[{\"identifier\":{\"id\":\"anthropics.claude-code\"},\"displayName\":\"Claude Code\"},{\"identifier\":{\"id\":\"dbaeumer.vscode-eslint\"},\"displayName\":\"ESLint\"},{\"identifier\":{\"id\":\"esbenp.prettier-vscode\"},\"displayName\":\"Prettier\"},{\"identifier\":{\"id\":\"eamodio.gitlens\"},\"displayName\":\"GitLens\"},{\"identifier\":{\"id\":\"ms-python.python\"},\"displayName\":\"Python\"},{\"identifier\":{\"id\":\"golang.go\"},\"displayName\":\"Go\"},{\"identifier\":{\"id\":\"redhat.vscode-yaml\"},\"displayName\":\"YAML\"},{\"identifier\":{\"id\":\"ms-azuretools.vscode-docker\"},\"displayName\":\"Docker\"}]"
+}

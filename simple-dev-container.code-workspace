@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"name": "Simple Dev Container",
+			"path": "."
+		}
+	],
+	"settings": {
+		"workbench.startupEditor": "readme"
+	},
+	"extensions": {
+		"recommendations": []
+	}
+}

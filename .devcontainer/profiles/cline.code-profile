@@ -1,0 +1,5 @@
+{
+	"name": "Cline",
+	"settings": "{\"editor.formatOnSave\":true,\"editor.defaultFormatter\":\"esbenp.prettier-vscode\",\"workbench.colorTheme\":\"Default Dark Modern\"}",
+	"extensions": "[{\"identifier\":{\"id\":\"saoudrizwan.claude-dev\"},\"displayName\":\"Cline\"},{\"identifier\":{\"id\":\"dbaeumer.vscode-eslint\"},\"displayName\":\"ESLint\"},{\"identifier\":{\"id\":\"esbenp.prettier-vscode\"},\"displayName\":\"Prettier\"},{\"identifier\":{\"id\":\"eamodio.gitlens\"},\"displayName\":\"GitLens\"},{\"identifier\":{\"id\":\"ms-python.python\"},\"displayName\":\"Python\"},{\"identifier\":{\"id\":\"golang.go\"},\"displayName\":\"Go\"},{\"identifier\":{\"id\":\"redhat.vscode-yaml\"},\"displayName\":\"YAML\"},{\"identifier\":{\"id\":\"ms-azuretools.vscode-docker\"},\"displayName\":\"Docker\"}]"
+}

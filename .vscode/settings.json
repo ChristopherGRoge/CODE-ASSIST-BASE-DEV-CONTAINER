@@ -1,0 +1,65 @@
+{
+  "workbench.colorTheme": "Default Light+",
+  "workbench.colorCustomizations": {
+    // Title Bar - Miami Dolphins Orange
+    "titleBar.activeBackground": "#FC4C02",
+    "titleBar.activeForeground": "#000000",
+    "titleBar.inactiveBackground": "#FC8C52",
+    "titleBar.inactiveForeground": "#000000AA",
+
+    // Activity Bar - Dolphins Aqua
+    "activityBar.background": "#008E97",
+    "activityBar.foreground": "#FFFFFF",
+    "activityBar.inactiveForeground": "#FFFFFF88",
+    "activityBar.activeBorder": "#FC4C02",
+    "activityBar.activeBackground": "#00AEB988",
+
+    // Status Bar - Marine Blue
+    "statusBar.background": "#005778",
+    "statusBar.foreground": "#FFFFFF",
+    "statusBar.noFolderBackground": "#007799",
+    "statusBar.debuggingBackground": "#FC4C02",
+    "statusBar.debuggingForeground": "#000000",
+
+    // Panel Border - Orange accent
+    "panel.border": "#FC4C02",
+    "panel.background": "#FAFAFA",
+    "panelTitle.activeBorder": "#008E97",
+    "panelTitle.activeForeground": "#005778",
+
+    // Sidebar - Light with aqua accents
+    "sideBar.background": "#F5FEFF",
+    "sideBar.foreground": "#1a1a1a",
+    "sideBar.border": "#008E97",
+    "sideBarSectionHeader.background": "#008E97",
+    "sideBarSectionHeader.foreground": "#FFFFFF",
+    "sideBarSectionHeader.border": "#00576844",
+
+    // Editor Groups - Light with aqua accents
+    "editorGroup.border": "#008E97",
+    "editorGroupHeader.tabsBackground": "#F0FAFB",
+    "editorGroupHeader.border": "#008E97",
+
+    // Tabs - Dolphins themed
+    "tab.activeBackground": "#FFFFFF",
+    "tab.activeForeground": "#1a1a1a",
+    "tab.activeBorder": "#FC4C02",
+    "tab.activeBorderTop": "#008E97",
+    "tab.inactiveBackground": "#F5F5F5",
+    "tab.unfocusedActiveBorder": "#FC4C0288",
+
+    // Editor - Clean white background
+    "editor.background": "#FFFFFF",
+    "editorLineNumber.foreground": "#008E9788",
+    "editorLineNumber.activeForeground": "#FC4C02",
+
+    // Accent colors - Dolphins palette
+    "focusBorder": "#008E97",
+    "button.background": "#FC4C02",
+    "button.foreground": "#000000",
+    "button.hoverBackground": "#005778",
+    "button.hoverForeground": "#FFFFFF",
+    "input.border": "#008E9788",
+    "inputOption.activeBorder": "#FC4C02"
+  }
+}

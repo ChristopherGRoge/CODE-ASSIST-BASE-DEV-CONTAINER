@@ -1,0 +1,103 @@
+# =============================================================================
+# GenAI Code Assist Dev Container - Docker Compose
+# =============================================================================
+#
+# Usage:
+#   Default (dev container only):  VS Code "Reopen in Container"
+#   With GitLab:                   docker compose --profile gitlab up -d
+#
+# =============================================================================
+
+services:
+  # ===========================================================================
+  # Development Container (Primary)
+  # ===========================================================================
+  devcontainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Multi-arch support - Docker automatically sets TARGETARCH
+        TARGETARCH: ${TARGETARCH:-}
+    container_name: genai-devcontainer
+    hostname: devcontainer
+    volumes:
+      - ..:/workspaces/GenAI-Exploration:cached
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Persist VS Code extensions and settings across rebuilds
+      - vscode-extensions:/home/developer/.vscode-server/extensions
+      - vscode-insiders-extensions:/home/developer/.vscode-server-insiders/extensions
+    command: sleep infinity
+    environment:
+      # GitLab connection (optional)
+      - GITLAB_HOST=http://gitlab.local:8081
+      - GITLAB_TOKEN=${GITLAB_TOKEN:-}
+      # AI API Keys (loaded from host environment or .env file)
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Development settings
+      - NODE_ENV=development
+    networks:
+      - devcontainer-network
+    # Docker socket access - support both standard and rootless Docker
+    group_add:
+      - ${DOCKER_GID:-999}
+      - 65534
+
+  # ===========================================================================
+  # GitLab CE (Optional - activate with --profile gitlab)
+  # ===========================================================================
+  gitlab:
+    image: gitlab/gitlab-ce:latest
+    container_name: gitlab-local
+    hostname: gitlab.local
+    profiles:
+      - gitlab
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://localhost:8081'
+        gitlab_rails['initial_root_password'] = 'DevPassword123!'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2222
+        # Performance optimizations for local dev
+        prometheus_monitoring['enable'] = false
+        grafana['enable'] = false
+        alertmanager['enable'] = false
+        gitlab_rails['api_rate_limit_enabled'] = false
+        # Reduce memory usage
+        puma['worker_processes'] = 2
+        sidekiq['concurrency'] = 5
+    ports:
+      - "8081:8081"
+      - "2222:22"
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
+    shm_size: '256m'
+    networks:
+      - devcontainer-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/-/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 15
+      start_period: 300s
+
+# =============================================================================
+# Volumes
+# =============================================================================
+volumes:
+  # VS Code extension cache (persists across rebuilds)
+  vscode-extensions:
+  vscode-insiders-extensions:
+  # GitLab data (only used if gitlab profile is active)
+  gitlab-config:
+  gitlab-logs:
+  gitlab-data:
+
+# =============================================================================
+# Networks
+# =============================================================================
+networks:
+  devcontainer-network:
+    driver: bridge

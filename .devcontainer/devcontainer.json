@@ -1,0 +1,112 @@
+{
+	"name": "GenAI Code Assist Dev Container",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "devcontainer",
+	"workspaceFolder": "/workspaces/GenAI-Exploration",
+	"runServices": ["devcontainer"],
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				// =====================================================
+				// AI Code Assistants (all installed, use profiles to enable one)
+				// =====================================================
+				"continue.continue",           // Continue.dev
+				"saoudrizwan.claude-dev",      // Cline
+				"rooveterinaryinc.roo-cline",  // RooCode
+				"anthropics.claude-code",      // Claude Code (VS Code extension)
+
+				// =====================================================
+				// Core Development Tools
+				// =====================================================
+				"dbaeumer.vscode-eslint",
+				"esbenp.prettier-vscode",
+				"eamodio.gitlens",
+				"ms-python.python",
+				"ms-python.vscode-pylance",
+				"golang.go",
+
+				// =====================================================
+				// Productivity & Quality
+				// =====================================================
+				"streetsidesoftware.code-spell-checker",
+				"usernamehw.errorlens",
+				"gruntfuggly.todo-tree",
+				"EditorConfig.EditorConfig",
+
+				// =====================================================
+				// Git & Collaboration
+				// =====================================================
+				"mhutchie.git-graph",
+				"gitlab.gitlab-workflow",
+
+				// =====================================================
+				// File & Language Support
+				// =====================================================
+				"redhat.vscode-yaml",
+				"ms-azuretools.vscode-docker",
+				"tamasfe.even-better-toml",
+				"yzhang.markdown-all-in-one"
+			],
+			"settings": {
+				"workbench.startupEditor": "readme",
+				"editor.formatOnSave": true,
+				"editor.defaultFormatter": "esbenp.prettier-vscode",
+				"files.autoSave": "afterDelay",
+				"files.autoSaveDelay": 1000,
+
+				// Python settings
+				"python.defaultInterpreterPath": "/usr/bin/python3",
+
+				// Terminal settings
+				"terminal.integrated.defaultProfile.linux": "bash",
+
+				// AI Assistant settings - all disabled by default
+				// Users should enable ONE via VS Code Profile
+				"continue.enableTabAutocomplete": false,
+
+				// Git settings
+				"git.autofetch": true,
+				"git.confirmSync": false
+			}
+		}
+	},
+
+	"postCreateCommand": "/bin/bash -c 'cat .devcontainer/scripts/post-create.sh | bash'",
+	"postAttachCommand": "/bin/bash -c 'sleep 2 && code WELCOME.md || true'",
+
+	"remoteUser": "developer",
+	"updateRemoteUserUID": false,
+
+	"features": {},
+
+	"forwardPorts": [8081, 3000, 5000, 8000, 8080],
+	"portsAttributes": {
+		"8081": {
+			"label": "GitLab CE",
+			"onAutoForward": "notify"
+		},
+		"3000": {
+			"label": "Dev Server (React/Next)",
+			"onAutoForward": "notify"
+		},
+		"5000": {
+			"label": "Dev Server (Flask/API)",
+			"onAutoForward": "notify"
+		},
+		"8000": {
+			"label": "Dev Server (Django/FastAPI)",
+			"onAutoForward": "notify"
+		},
+		"8080": {
+			"label": "Dev Server (Generic)",
+			"onAutoForward": "notify"
+		}
+	},
+
+	// Environment variables for API keys (loaded from .env file)
+	"remoteEnv": {
+		"ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+		"OPENAI_API_KEY": "${localEnv:OPENAI_API_KEY}"
+	}
+}
